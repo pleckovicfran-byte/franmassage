@@ -1,6 +1,5 @@
-from pathlib import Path
 
-html = r'''<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="hr">
 <head>
   <meta charset="UTF-8">
@@ -41,6 +40,10 @@ html = r'''<!DOCTYPE html>
     .gallery-grid{grid-column:2;display:grid;grid-template-columns:1.1fr .9fr .9fr;gap:14px;margin-top:25px}.gallery-grid img{width:100%;height:280px;object-fit:cover}.gallery-grid img:nth-child(2){margin-top:35px}
     .news-inner{display:flex;justify-content:space-between;align-items:center;gap:35px}.news-empty{width:45%;border-left:1px solid var(--line);padding:20px 0 20px 45px}.news-empty>span{font-size:28px;color:var(--gold)}.news-empty h3{font-family:'Playfair Display',serif;font-size:25px;font-weight:400}.news-empty p,.contact-placeholder{font-size:12px;line-height:1.8;color:#81786e}
     .contact{background:#29241f;color:#fff;min-height:390px}.contact .section-label{color:#c1a17b}.contact h2{font-size:clamp(48px,6vw,75px);color:white;margin:22px 0}.contact h2 em{color:#d0b18a}.contact-placeholder{color:#c6bcb0}
+    .contact-details{display:grid;gap:18px;margin-top:30px;font-size:14px;color:#e5ddd3;line-height:1.8}
+    .contact-details a{color:#e5ddd3;text-decoration:none}
+    .contact-details a:hover{color:#d0b18a}
+    .contact-details strong{display:block;color:#d0b18a;font-size:10px;letter-spacing:1.5px;text-transform:uppercase;margin-bottom:3px}
     footer{background:#211d19;color:#b9aea2;border-top:1px solid #51473d;padding:30px 6.5%;display:flex;justify-content:space-between;align-items:center;font-size:8px;letter-spacing:1.5px}.footer-brand{color:#f3efe9;font-size:17px}
     @media(max-width:900px){.topbar{padding:0 5%}.topbar nav{gap:12px;font-size:9px}.section{padding:85px 7%;grid-template-columns:90px 1fr}.hero-content{margin-left:8%}.service-row{grid-template-columns:30px 1fr 20px}.service-row p,.service-time{grid-column:2}.service-arrow{grid-column:3;grid-row:1}.gallery-grid img{height:220px}}
     @media(max-width:650px){.topbar{height:auto;min-height:76px;flex-wrap:wrap;padding:20px 6%;gap:16px}.topbar nav{order:2;width:100%;overflow:auto;padding-bottom:5px;gap:20px}.topbar nav a{white-space:nowrap}.brand{font-size:17px}.nav-cta{display:none}.hero{min-height:610px;height:80vh}.hero-content{margin:0 8%}.hero h1{font-size:62px}.section{display:block;padding:75px 7%}.section-label{margin-bottom:35px}.intro-image{margin:45px 0 0}.intro-image img{height:320px}.section-heading,.gallery-heading,.news-inner{display:block}.section-heading .body-copy,.gallery-heading .body-copy{margin-top:0}.service-list,.gallery-grid{margin-top:35px}.service-row{gap:12px}.service-row h3{font-size:18px}.service-row p{font-size:10px}.quote-band{height:340px}.gallery-grid{display:grid;grid-template-columns:1fr 1fr}.gallery-grid img{height:180px}.gallery-grid img:first-child{grid-column:span 2;height:230px}.gallery-grid img:nth-child(2){margin-top:0}.news-empty{width:100%;margin-top:35px;padding-left:22px}.contact{min-height:340px}footer{padding:25px 6%;gap:18px;flex-wrap:wrap}footer>span{order:3;width:100%;font-size:7px}}
@@ -89,9 +92,9 @@ html = r'''<!DOCTYPE html>
         <p class="body-copy">Svaki trenutak opuštanja počinje odabirom tretmana koji odgovara vašim željama i potrebama.</p>
       </div>
       <div class="service-list">
-        <article class="service-row"><span class="service-number">01</span><h3>Klasična masaža</h3><p>Opuštajući tretman usmjeren na smanjenje napetosti i osjećaj ugode.</p><span class="service-time">Trajanje i cijena po dogovoru</span><span class="service-arrow">↗</span></article>
-        <article class="service-row"><span class="service-number">02</span><h3>Relaksacijska masaža</h3><p>Nježni pokreti i mirna atmosfera za predah od svakodnevnog stresa.</p><span class="service-time">Trajanje i cijena po dogovoru</span><span class="service-arrow">↗</span></article>
-        <article class="service-row"><span class="service-number">03</span><h3>Masaža leđa</h3><p>Posebna pažnja posvećena području leđa, vrata i ramena.</p><span class="service-time">Trajanje i cijena po dogovoru</span><span class="service-arrow">↗</span></article>
+        <article class="service-row"><span class="service-number">01</span><h3>Klasična masaža</h3><p>Opuštajući tretman usmjeren na smanjenje napetosti i osjećaj ugode.</p><span class="service-time"></span><span class="service-arrow">↗</span></article>
+        <article class="service-row"><span class="service-number">02</span><h3>USKORO DOSTUPNO...</h3><p></p><span class="service-time"></span><span class="service-arrow">↗</span></article>
+        <article class="service-row"><span class="service-number">03</span><h3>USKORO DOSTUPNO...</h3><p></p><span class="service-time"></span><span class="service-arrow">↗</span></article>
       </div>
     </section>
 
@@ -99,7 +102,7 @@ html = r'''<!DOCTYPE html>
 
     <section class="prices section" id="prices">
       <div class="section-label">03 — CJENIK</div>
-      <div class="price-content"><p class="eyebrow dark">JEDNOSTAVNO I TRANSPARENTNO</p><h2>Cjenik <em>usluga.</em></h2><p class="body-copy">Informacije o trajanju i cijenama tretmana bit će uskoro dostupne.</p><div class="price-placeholder"><span>FRAN MASSAGE</span><span>CJENIK U PRIPREMI</span></div></div>
+      <div class="price-content"><p class="eyebrow dark">JEDNOSTAVNO I TRANSPARENTNO</p><h2>Cjenik <em>usluga.</em></h2><p class="body-copy">Klasična masaža-trajanje tretmana je po dogovoru, cijena jedne klasične masaže po redovnoj cijeni je 2.00€</p><div class="price-placeholder"><span>FRAN MASSAGE</span><span>CJENIK U PRIPREMI</span></div></div>
     </section>
 
     <section class="gallery section" id="gallery">
@@ -114,20 +117,24 @@ html = r'''<!DOCTYPE html>
 
     <section class="news section" id="news">
       <div class="section-label">05 — NOVOSTI</div>
-      <div class="news-inner"><div><p class="eyebrow dark">DOGAĐANJA I OBAVIJESTI</p><h2>Novosti iz<br><em>FRAN MASSAGE.</em></h2></div><div class="news-empty"><span>✳</span><h3>Uskoro stižu novosti.</h3><p>Ovdje ćete pronaći najnovije obavijesti i novosti.</p></div></div>
+      <div class="news-inner"><div><p class="eyebrow dark">DOGAĐANJA I OBAVIJESTI</p><h2>Novosti iz<br><em>KUPONI VJERNOSTI</em></h2></div><div class="news-empty"><span>✳</span><h3>Nakon svake masaže dobiti će te jedan kupon vjernosti. Nakon 5 skupljenih kupona, moći će te ih zamjeniti za jednu besplatnu masažu.</h3><p>Ovdje ćete pronaći najnovije obavijesti i novosti.</p></div></div>
     </section>
 
     <section class="contact section" id="contact">
       <div class="section-label">06 — KONTAKT</div>
-      <div class="contact-inner"><p class="eyebrow">FRAN MASSAGE</p><h2>Vaš trenutak<br><em>počinje ovdje.</em></h2><p class="contact-placeholder">Kontakt informacije bit će dodane naknadno.</p></div>
+      <div class="contact-inner">
+        <p class="eyebrow">FRAN MASSAGE</p>
+        <h2>Vaš trenutak<br><em>počinje ovdje.</em></h2>
+        <div class="contact-details">
+          <div><strong>Telefon</strong><a href="tel:+385916053297">+385 91 605 3297</a></div>
+          <div><strong>Adresa</strong><a href="https://www.google.com/maps/search/?api=1&query=Ulica+poduzetnika+23A+Umag+52470" target="_blank" rel="noopener">Ulica poduzetnika 23A, 52470 Umag</a></div>
+          <div><strong>Radno vrijeme</strong>Po dogovoru</div>
+        </div>
+      </div>
     </section>
   </main>
 
   <footer><a class="brand footer-brand" href="#home">FRAN <span>MASSAGE</span></a><span>© <span id="year"></span> FRAN MASSAGE. SVA PRAVA PRIDRŽANA.</span><a href="#home">POVRATAK NA VRH ↑</a></footer>
   <script>document.getElementById("year").textContent = new Date().getFullYear();</script>
 </body>
-</html>'''
-
-path = "/mnt/data/index.html"
-Path(path).write_text(html, encoding="utf-8")
-print("Created", path, "—", len(html), "characters")
+</html>
