@@ -2,139 +2,231 @@
 <!DOCTYPE html>
 <html lang="hr">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="FRAN MASSAGE – vaš trenutak mira, opuštanja i njege.">
-  <title>FRAN MASSAGE | Vrijeme za opuštanje</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;1,400;1,500&display=swap" rel="stylesheet">
-  <style>
-    :root{--ink:#28231f;--muted:#777068;--cream:#f3efe9;--paper:#faf8f4;--gold:#b4936d;--line:#ded7cd}
-    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font-family:'DM Sans',sans-serif}a{color:inherit;text-decoration:none}
-    .topbar{height:88px;padding:0 6.5%;display:flex;align-items:center;justify-content:space-between;background:#faf8f4}
-    .brand{font-size:20px;letter-spacing:3px;font-weight:600}.brand span{font-weight:300;color:#9a8063}
-    nav{display:flex;gap:25px;font-size:10px;letter-spacing:1px;text-transform:uppercase;color:#5e5750}nav a:hover{color:var(--gold)}
-    .nav-cta{font-size:10px;letter-spacing:1.2px;text-transform:uppercase;border-bottom:1px solid var(--gold);padding:10px 0}
-    .hero{height:min(740px,80vw);min-height:570px;position:relative;color:white;display:flex;align-items:center;overflow:hidden;background:#554b40}
-    .hero-photo,.hero-shade{position:absolute;inset:0}.hero-photo{background-image:url('https://images.unsplash.com/photo-1544161515-4ab6ce6db874?auto=format&fit=crop&w=2200&q=90');background-size:cover;background-position:center}
-    .hero-shade{background:linear-gradient(90deg,rgba(24,22,19,.78),rgba(24,22,19,.42) 48%,rgba(24,22,19,.12))}
-    .hero-content{position:relative;margin-left:12%;max-width:570px;padding:50px 0}
-    .eyebrow{font-size:9px;letter-spacing:2.5px;font-weight:600;color:#e0c7a8}.eyebrow i{display:inline-block;width:25px;height:1px;background:#c3a47e;vertical-align:middle;margin-right:12px}
-    h1,h2,.quote-text{font-family:'Playfair Display',serif;font-weight:400;letter-spacing:-1.5px}
-    h1{font-size:clamp(54px,7vw,92px);line-height:1.03;margin:32px 0 22px}h1 em,.quote-text em{color:#d0b18a;font-weight:400}
-    .hero-copy{font-size:14px;line-height:1.9;color:#e4ded6;max-width:390px;font-weight:300;margin-bottom:36px}
-    .light-button{display:inline-block;border:1px solid rgba(255,255,255,.65);padding:17px 22px;font-size:9px;letter-spacing:1.5px}.light-button span{margin-left:25px;color:#d0b18a}
-    .hero-note{position:absolute;bottom:34px;left:6.5%;right:6.5%;display:flex;justify-content:space-between;font-size:9px;letter-spacing:2px;color:#e1d8ce}
-    .section{padding:115px 12%;display:grid;grid-template-columns:145px 1fr;gap:30px}.section-label{font-size:9px;letter-spacing:2px;color:#9b8b78;padding-top:12px}
-    .eyebrow.dark{color:#9a8063}h2{font-size:clamp(42px,5vw,65px);line-height:1.08;margin:22px 0 24px;color:var(--ink)}h2 em{color:#a98c6b}
-    .body-copy{font-size:13px;line-height:2;color:#766f67;font-weight:300;max-width:440px}
-    .text-link{display:inline-block;margin-top:27px;font-size:9px;letter-spacing:1.7px;font-weight:600;border-bottom:1px solid #b4936d;padding-bottom:12px}.text-link span{color:var(--gold);margin-left:20px}
-    .intro{align-items:start}.intro-copy{padding-right:30px}.intro-image{grid-column:2;margin:55px 0 0 15%;position:relative}.intro-image img{width:100%;height:420px;object-fit:cover;display:block}.image-caption{position:absolute;bottom:0;left:0;background:var(--cream);padding:16px 20px;font-size:8px;letter-spacing:2px}
-    .services,.gallery{background:var(--cream)}.section-heading,.gallery-heading{display:flex;justify-content:space-between;align-items:end;gap:35px}.section-heading .body-copy,.gallery-heading .body-copy{max-width:260px;margin-bottom:30px}
-    .service-list{grid-column:2;margin-top:45px;border-top:1px solid var(--line)}.service-row{display:grid;grid-template-columns:45px 1.1fr 1.6fr 1fr 20px;gap:20px;align-items:center;padding:27px 0;border-bottom:1px solid var(--line)}
-    .service-number,.service-time{font-size:9px;color:#9b8b78;letter-spacing:1px}.service-row h3{font-family:'Playfair Display',serif;font-size:21px;font-weight:400;margin:0}.service-row p{font-size:11px;line-height:1.8;color:#777068;margin:0}.service-arrow{color:var(--gold)}
-    .quote-band{height:410px;position:relative;color:white;display:flex;align-items:center;justify-content:center;text-align:center;overflow:hidden}.quote-bg{position:absolute;inset:0;background:linear-gradient(rgba(35,30,25,.68),rgba(35,30,25,.68)),url('https://images.unsplash.com/photo-1519823551278-64ac92734fb1?auto=format&fit=crop&w=1800&q=85') center/cover}
-    .quote-inner{position:relative}.quote-mark{font-family:'Playfair Display',serif;font-size:70px;color:#c6a47d;line-height:.7}.quote-text{font-size:clamp(28px,4vw,43px);line-height:1.4}.quote-rule{display:block;width:45px;height:1px;background:#c6a47d;margin:28px auto}
-    .price-content{max-width:700px}.price-placeholder{margin-top:42px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:24px 0;display:flex;justify-content:space-between;font-size:9px;letter-spacing:1.7px;color:#9b8b78}
-    .gallery-grid{grid-column:2;display:grid;grid-template-columns:1.1fr .9fr .9fr;gap:14px;margin-top:25px}.gallery-grid img{width:100%;height:280px;object-fit:cover}.gallery-grid img:nth-child(2){margin-top:35px}
-    .news-inner{display:flex;justify-content:space-between;align-items:center;gap:35px}.news-empty{width:45%;border-left:1px solid var(--line);padding:20px 0 20px 45px}.news-empty>span{font-size:28px;color:var(--gold)}.news-empty h3{font-family:'Playfair Display',serif;font-size:25px;font-weight:400}.news-empty p,.contact-placeholder{font-size:12px;line-height:1.8;color:#81786e}
-    .contact{background:#29241f;color:#fff;min-height:390px}.contact .section-label{color:#c1a17b}.contact h2{font-size:clamp(48px,6vw,75px);color:white;margin:22px 0}.contact h2 em{color:#d0b18a}.contact-placeholder{color:#c6bcb0}
-    .contact-details{display:grid;gap:18px;margin-top:30px;font-size:14px;color:#e5ddd3;line-height:1.8}
-    .contact-details a{color:#e5ddd3;text-decoration:none}
-    .contact-details a:hover{color:#d0b18a}
-    .contact-details strong{display:block;color:#d0b18a;font-size:10px;letter-spacing:1.5px;text-transform:uppercase;margin-bottom:3px}
-    footer{background:#211d19;color:#b9aea2;border-top:1px solid #51473d;padding:30px 6.5%;display:flex;justify-content:space-between;align-items:center;font-size:8px;letter-spacing:1.5px}.footer-brand{color:#f3efe9;font-size:17px}
-    @media(max-width:900px){.topbar{padding:0 5%}.topbar nav{gap:12px;font-size:9px}.section{padding:85px 7%;grid-template-columns:90px 1fr}.hero-content{margin-left:8%}.service-row{grid-template-columns:30px 1fr 20px}.service-row p,.service-time{grid-column:2}.service-arrow{grid-column:3;grid-row:1}.gallery-grid img{height:220px}}
-    @media(max-width:650px){.topbar{height:auto;min-height:76px;flex-wrap:wrap;padding:20px 6%;gap:16px}.topbar nav{order:2;width:100%;overflow:auto;padding-bottom:5px;gap:20px}.topbar nav a{white-space:nowrap}.brand{font-size:17px}.nav-cta{display:none}.hero{min-height:610px;height:80vh}.hero-content{margin:0 8%}.hero h1{font-size:62px}.section{display:block;padding:75px 7%}.section-label{margin-bottom:35px}.intro-image{margin:45px 0 0}.intro-image img{height:320px}.section-heading,.gallery-heading,.news-inner{display:block}.section-heading .body-copy,.gallery-heading .body-copy{margin-top:0}.service-list,.gallery-grid{margin-top:35px}.service-row{gap:12px}.service-row h3{font-size:18px}.service-row p{font-size:10px}.quote-band{height:340px}.gallery-grid{display:grid;grid-template-columns:1fr 1fr}.gallery-grid img{height:180px}.gallery-grid img:first-child{grid-column:span 2;height:230px}.gallery-grid img:nth-child(2){margin-top:0}.news-empty{width:100%;margin-top:35px;padding-left:22px}.contact{min-height:340px}footer{padding:25px 6%;gap:18px;flex-wrap:wrap}footer>span{order:3;width:100%;font-size:7px}}
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Crypto Dashboard</title>
+
+<style>
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background: #0b0e14;
+    color: #ffffff;
+    font-family: Arial, sans-serif;
+    padding: 25px;
+}
+
+header {
+    max-width: 1000px;
+    margin: auto;
+    margin-bottom: 35px;
+}
+
+header h1 {
+    font-size: 30px;
+    letter-spacing: -1px;
+}
+
+header p {
+    color: #8993a4;
+    margin-top: 9px;
+}
+
+.container {
+    max-width: 1000px;
+    margin: auto;
+}
+
+.status {
+    color: #21d69a;
+    font-size: 13px;
+    margin-bottom: 20px;
+}
+
+.coin {
+    background: #151a24;
+    border: 1px solid #252c39;
+    border-radius: 14px;
+    padding: 23px;
+    margin-bottom: 15px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.coin-info {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+    font-weight: bold;
+    background: #242d40;
+}
+
+.coin h2 {
+    font-size: 17px;
+}
+
+.coin p {
+    color: #8993a4;
+    margin-top: 5px;
+    font-size: 13px;
+}
+
+.price {
+    font-size: 22px;
+    font-weight: bold;
+    text-align: right;
+}
+
+.currency {
+    color: #8993a4;
+    font-size: 12px;
+    margin-top: 5px;
+    text-align: right;
+}
+
+footer {
+    max-width: 1000px;
+    margin: 35px auto;
+    color: #687386;
+    font-size: 12px;
+    line-height: 1.8;
+}
+
+@media(max-width: 500px) {
+    body { padding: 17px; }
+    .coin { padding: 17px; }
+    .price { font-size: 18px; }
+    .icon { width: 40px; height: 40px; }
+}
+</style>
 </head>
+
 <body>
-  <header class="topbar">
-    <a class="brand" href="#home">FRAN <span>MASSAGE</span></a>
-    <nav>
-      <a href="#about">O nama</a><a href="#services">Usluge</a><a href="#prices">Cjenik</a>
-      <a href="#gallery">Galerija</a><a href="#news">Novosti</a><a href="#contact">Kontakt</a>
-    </nav>
-    <a class="nav-cta" href="#services">Otkrijte više ↗</a>
-  </header>
 
-  <main>
-    <section class="hero" id="home">
-      <div class="hero-photo"></div><div class="hero-shade"></div>
-      <div class="hero-content">
-        <p class="eyebrow"><i></i> MJESTO ZA MIR I OPUŠTANJE</p>
-        <h1>Vrijeme za<br><em>opuštanje.</em></h1>
-        <p class="hero-copy">Usporite ritam, oslobodite se svakodnevne napetosti i posvetite trenutak sebi.</p>
-        <a class="light-button" href="#about">UPOZNAJTE FRAN MASSAGE <span>↗</span></a>
-      </div>
-      <div class="hero-note"><span>01 / 04</span><span>VAŠ TRENUTAK MIRA</span></div>
-    </section>
+<header>
+    <h1>Crypto Dashboard</h1>
+    <p>Cryptocurrency Market Overview</p>
+</header>
 
-    <section class="intro section" id="about">
-      <div class="section-label">01 — DOBRODOŠLI</div>
-      <div class="intro-copy">
-        <p class="eyebrow dark">FRAN MASSAGE</p>
-        <h2>Vaš trenutak mira<br>počinje <em>ovdje.</em></h2>
-        <p class="body-copy">Dobrodošli u FRAN MASSAGE, prostor posvećen opuštanju i ugodnom iskustvu masaže. Naš cilj je pružiti vam trenutak predaha u kojem možete usporiti, opustiti se i posvetiti sebi.</p>
-        <a class="text-link" href="#services">ISTRAŽITE USLUGE <span>→</span></a>
-      </div>
-      <div class="intro-image">
-        <img src="https://images.unsplash.com/photo-1540555700478-4be289fbecef?auto=format&fit=crop&w=1100&q=85" alt="Mirna spa atmosfera">
-        <span class="image-caption">MIR. RAVNOTEŽA. OPUŠTANJE.</span>
-      </div>
-    </section>
+<main class="container">
 
-    <section class="services section" id="services">
-      <div class="section-label">02 — USLUGE</div>
-      <div class="section-heading">
-        <div><p class="eyebrow dark">PAŽNJA POSVEĆENA VAMA</p><h2>Pronađite svoj<br><em>način opuštanja.</em></h2></div>
-        <p class="body-copy">Svaki trenutak opuštanja počinje odabirom tretmana koji odgovara vašim željama i potrebama.</p>
-      </div>
-      <div class="service-list">
-        <article class="service-row"><span class="service-number">01</span><h3>Klasična masaža</h3><p>Opuštajući tretman usmjeren na smanjenje napetosti i osjećaj ugode.</p><span class="service-time"></span><span class="service-arrow">↗</span></article>
-        <article class="service-row"><span class="service-number">02</span><h3>USKORO DOSTUPNO...</h3><p></p><span class="service-time"></span><span class="service-arrow">↗</span></article>
-        <article class="service-row"><span class="service-number">03</span><h3>USKORO DOSTUPNO...</h3><p></p><span class="service-time"></span><span class="service-arrow">↗</span></article>
-      </div>
-    </section>
+    <div class="status" id="status">
+        ● Connecting to market data...
+    </div>
 
-    <section class="quote-band"><div class="quote-bg"></div><div class="quote-inner"><span class="quote-mark">“</span><p class="quote-text">Briga o sebi nije luksuz.<br><em>To je trenutak koji zaslužujete.</em></p><span class="quote-rule"></span></div></section>
-
-    <section class="prices section" id="prices">
-      <div class="section-label">03 — CJENIK</div>
-      <div class="price-content"><p class="eyebrow dark">JEDNOSTAVNO I TRANSPARENTNO</p><h2>Cjenik <em>usluga.</em></h2><p class="body-copy">Klasična masaža-trajanje tretmana je po dogovoru, cijena jedne klasične masaže po redovnoj cijeni je 2.00€</p><div class="price-placeholder"><span>FRAN MASSAGE</span><span>CJENIK U PRIPREMI</span></div></div>
-    </section>
-
-    <section class="gallery section" id="gallery">
-      <div class="section-label">04 — GALERIJA</div>
-      <div class="gallery-heading"><div><p class="eyebrow dark">AMBIJENT I DETALJI</p><h2>Atmosfera <em>opuštanja.</em></h2></div><p class="body-copy">Mali detalji stvaraju prostor u kojem se možete posvetiti sebi.</p></div>
-      <div class="gallery-grid">
-        <img src="https://images.unsplash.com/photo-1600334129128-685c5582fd35?auto=format&fit=crop&w=1000&q=85" alt="Spa prostor">
-        <img src="https://images.unsplash.com/photo-1519823551278-64ac92734fb1?auto=format&fit=crop&w=1000&q=85" alt="Masažni tretman">
-        <img src="https://images.unsplash.com/photo-1544161515-4ab6ce6db874?auto=format&fit=crop&w=1000&q=85" alt="Detalji za opuštanje">
-      </div>
-    </section>
-
-    <section class="news section" id="news">
-      <div class="section-label">05 — NOVOSTI</div>
-      <div class="news-inner"><div><p class="eyebrow dark">DOGAĐANJA I OBAVIJESTI</p><h2>Novosti <br><em></em></h2></div><div class="news-empty"><span>✳</span><h3>KUPONI VJERNOSTI - Nakon svake masaže dobiti će te jedan kupon vjernosti. Nakon 5 skupljenih kupona, moći će te ih zamjeniti za jednu besplatnu masažu.</h3><p>Ovdje ćete pronaći najnovije obavijesti i novosti.</p></div></div>
-    </section>
-
-    <section class="contact section" id="contact">
-      <div class="section-label">06 — KONTAKT</div>
-      <div class="contact-inner">
-        <p class="eyebrow">FRAN MASSAGE</p>
-        <h2>Vaš trenutak<br><em>počinje ovdje.</em></h2>
-        <div class="contact-details">
-          <div><strong>Telefon</strong><a href="tel:+385916053297">+385 91 605 3297</a></div>
-          <div><strong>Adresa</strong><a href="https://www.google.com/maps/search/?api=1&query=Ulica+poduzetnika+23A+Umag+52470" target="_blank" rel="noopener">Ulica poduzetnika 23A, 52470 Umag</a></div>
-          <div><strong>Radno vrijeme</strong>Po dogovoru</div>
+    <div class="coin">
+        <div class="coin-info">
+            <div class="icon">Ξ</div>
+            <div>
+                <h2>Ethereum</h2>
+                <p>ETH · Ethereum Network</p>
+            </div>
         </div>
-      </div>
-    </section>
-  </main>
+        <div>
+            <div class="price" id="ethereum">Loading...</div>
+            <div class="currency">EUR / ETH</div>
+        </div>
+    </div>
 
-  <footer><a class="brand footer-brand" href="#home">FRAN <span>MASSAGE</span></a><span>© <span id="year"></span> FRAN MASSAGE. SVA PRAVA PRIDRŽANA.</span><a href="#home">POVRATAK NA VRH ↑</a></footer>
-  <script>document.getElementById("year").textContent = new Date().getFullYear();</script>
+    <div class="coin">
+        <div class="coin-info">
+            <div class="icon">₮</div>
+            <div>
+                <h2>Tether</h2>
+                <p>USDT · ERC-20</p>
+            </div>
+        </div>
+        <div>
+            <div class="price" id="tether">Loading...</div>
+            <div class="currency">EUR / USDT</div>
+        </div>
+    </div>
+
+    <div class="coin">
+        <div class="coin-info">
+            <div class="icon">$</div>
+            <div>
+                <h2>USD Coin</h2>
+                <p>USDC · ERC-20</p>
+            </div>
+        </div>
+        <div>
+            <div class="price" id="usdc">Loading...</div>
+            <div class="currency">EUR / USDC</div>
+        </div>
+    </div>
+
+</main>
+
+<footer>
+    Data provided by CoinGecko API.<br>
+    Prices are displayed in EUR.<br>
+    Last update: <span id="lastUpdate">Waiting...</span><br>
+    Automatic refresh interval: 15 seconds.
+</footer>
+
+<script>
+const API =
+"https://api.coingecko.com/api/v3/simple/price?ids=ethereum,tether,usd-coin&vs_currencies=eur&include_last_updated_at=true";
+
+async function updatePrices() {
+    const status = document.getElementById("status");
+
+    try {
+        const response = await fetch(API, { cache: "no-store" });
+
+        if (!response.ok) {
+            throw new Error("API error: " + response.status);
+        }
+
+        const data = await response.json();
+
+        document.getElementById("ethereum").textContent =
+            "€" + data.ethereum.eur.toLocaleString("de-DE");
+
+        document.getElementById("tether").textContent =
+            "€" + data.tether.eur.toLocaleString("de-DE", {
+                minimumFractionDigits: 4,
+                maximumFractionDigits: 6
+            });
+
+        document.getElementById("usdc").textContent =
+            "€" + data["usd-coin"].eur.toLocaleString("de-DE", {
+                minimumFractionDigits: 4,
+                maximumFractionDigits: 6
+            });
+
+        document.getElementById("lastUpdate").textContent =
+            new Date().toLocaleTimeString("hr-HR");
+
+        status.textContent = "● Market data connected";
+        status.style.color = "#21d69a";
+
+    } catch (error) {
+        status.textContent = "● Connection error – retrying...";
+        status.style.color = "#ff6464";
+        console.error(error);
+    }
+}
+
+updatePrices();
+setInterval(updatePrices, 15000);
+</script>
+
 </body>
 </html>
