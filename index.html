@@ -4,368 +4,388 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#090b10">
-<title>Croatian Hypercoin Wallet</title>
+<title>Croatia Crypto Watchlist</title>
 <style>
-:root{
- --bg:#090b10;--panel:#141a25;--panel2:#1b2331;
- --gold:#e5b95c;--gold2:#f8df9c;--muted:#9ba6b8;
- --line:#2b3547;--green:#4bd49b;--red:#ff7777;
+:root {
+  --bg:#080b12;
+  --panel:#111827;
+  --panel2:#0d1420;
+  --border:#263247;
+  --text:#f4f6fb;
+  --muted:#91a0b7;
+  --gold:#e8c36c;
+  --green:#35d49a;
+  --red:#ff7272;
 }
 *{box-sizing:border-box}
 body{
- margin:0;background:radial-gradient(circle at 50% -10%,#30271a,#090b10 48%);
- color:#f5f6fa;font-family:Arial,system-ui,sans-serif;min-height:100vh
+  margin:0;background:var(--bg);color:var(--text);
+  font-family:Inter,Arial,sans-serif;
 }
 header{
- height:75px;border-bottom:1px solid var(--line);
- display:flex;align-items:center;justify-content:space-between;
- padding:0 max(20px,calc((100vw - 1100px)/2));
- background:#0b0e15dd;position:sticky;top:0;z-index:5;
- backdrop-filter:blur(12px)
+  border-bottom:1px solid var(--border);
+  background:#0b0f18;position:sticky;top:0;z-index:5;
 }
-.brand{display:flex;align-items:center;gap:12px}
+.nav{
+  max-width:1180px;margin:auto;padding:18px 22px;
+  display:flex;align-items:center;justify-content:space-between;
+}
+.brand{display:flex;align-items:center;gap:12px;font-weight:800;letter-spacing:1px}
 .logo{
- width:43px;height:43px;border-radius:13px;
- background:linear-gradient(145deg,#f8df9c,#a97826);
- display:grid;place-items:center;color:#17120a;font-weight:900
+  width:43px;height:43px;border-radius:13px;
+  background:linear-gradient(140deg,#ffe6a1,#bd8d34);
+  color:#17130a;display:grid;place-items:center;font-size:19px;
 }
-.brand b{letter-spacing:1.5px}
-.brand small{display:block;color:var(--muted);font-size:10px;letter-spacing:2px;margin-top:4px}
-.network{font-size:11px;color:var(--green);border:1px solid #275c49;border-radius:30px;padding:8px 12px}
-main{max-width:1050px;margin:auto;padding:40px 20px 70px}
-.hero{text-align:center;margin:15px 0 30px}
-.eyebrow{color:var(--gold);font-size:11px;letter-spacing:3px;font-weight:bold}
-h1{font-size:clamp(30px,5vw,47px);margin:12px 0 8px;letter-spacing:-1.5px}
-h1 span{color:var(--gold2)}
-.hero p{color:var(--muted)}
+.brand small{display:block;color:var(--muted);font-size:10px;letter-spacing:2px;margin-top:3px}
+.network-pill{
+  color:var(--green);border:1px solid #23694f;
+  border-radius:30px;padding:8px 13px;font-size:12px;
+}
+main{max-width:1180px;margin:32px auto;padding:0 22px 60px}
+h1{font-size:30px;margin:0 0 8px}
+.subtitle{color:var(--muted);margin:0 0 26px}
 .panel{
- background:linear-gradient(145deg,#171e2a,#111722);
- border:1px solid var(--line);border-radius:18px;padding:24px;
- box-shadow:0 18px 50px #0004
+  background:var(--panel);border:1px solid var(--border);
+  border-radius:17px;padding:22px;margin-bottom:20px;
 }
-.auth{max-width:600px;margin:auto}
-.tabs{display:flex;gap:8px;margin-bottom:22px}
-.tab{
- flex:1;background:#202737;border:1px solid var(--line);
- color:#c6cedb;border-radius:10px;padding:12px;cursor:pointer;font-weight:bold
+.panel h2{font-size:18px;margin:0 0 17px}
+.label{font-size:11px;color:var(--gold);font-weight:800;letter-spacing:2px}
+.total{
+  font-size:35px;font-weight:800;margin:9px 0 4px;
 }
-.tab.active{background:#332a19;border-color:#967438;color:var(--gold2)}
-h2{font-size:21px;margin:0 0 8px}
-.sub{color:var(--muted);font-size:13px;line-height:1.5}
-label{display:block;color:#c5ccda;font-size:12px;font-weight:bold;margin:14px 0 8px}
-input,textarea{
- width:100%;background:#0c111a;border:1px solid #303a4d;
- color:white;border-radius:10px;padding:14px;font:inherit;outline:none
+.muted{color:var(--muted);font-size:13px}
+.stats{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:13px;margin-top:20px;
 }
-textarea{min-height:100px;resize:vertical}
-input:focus,textarea:focus{border-color:var(--gold)}
-.btn{
- border:0;border-radius:10px;padding:13px 17px;font-weight:bold;
- cursor:pointer;background:linear-gradient(135deg,#f3d48c,#c18d36);color:#1b160d
+.stat{
+  padding:16px;background:var(--panel2);border:1px solid var(--border);
+  border-radius:12px;
 }
-.btn.secondary{background:#242d3c;color:#e5eaf2;border:1px solid #3a465b}
-.btn.full{width:100%;margin-top:16px}
-.btn:disabled{opacity:.5;cursor:not-allowed}
-.hidden{display:none!important}
-.hint{font-size:12px;color:var(--muted);line-height:1.5}
-.notice{
- border:1px solid #745b29;background:#211b10;color:#e8d4a7;
- padding:14px 16px;border-radius:12px;font-size:13px;line-height:1.55;margin:22px 0
+.stat strong{display:block;font-size:19px;margin-top:8px}
+.form-grid{
+  display:grid;grid-template-columns:220px 1fr auto;gap:11px;
 }
-.phrase-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:16px 0}
-.word{background:#0c111a;border:1px solid #394355;border-radius:9px;padding:11px;font-size:13px}
-.word em{color:var(--gold);font-style:normal;margin-right:8px}
-.warning{color:#ffd58b;font-size:12px;background:#2b2113;border-radius:9px;padding:12px;line-height:1.5}
-.status{font-size:12px;color:var(--muted);margin-top:12px;min-height:18px}
-.topbar{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:20px}
-.asset{
- background:#0d131e;border:1px solid var(--line);
- border-radius:15px;padding:20px;margin:16px 0
+input,select,button{
+  border-radius:10px;padding:14px;border:1px solid var(--border);
+  background:#090f19;color:var(--text);font-size:14px;
 }
-.balance{font-size:30px;font-weight:bold;color:var(--gold2);margin:14px 0 4px;overflow-wrap:anywhere}
-.address{
- background:#090e16;border:1px solid #354056;border-radius:10px;
- padding:14px;overflow-wrap:anywhere;font-size:12px;color:#dce4f2;line-height:1.6
+input{width:100%;min-width:0}
+button{
+  cursor:pointer;background:var(--gold);color:#17130a;
+  font-weight:800;border:0;
 }
-.address button{margin-top:10px}
-.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:16px}
-.stat{background:#0d131e;border:1px solid var(--line);padding:16px;border-radius:12px}
-.stat small{display:block;color:var(--muted);margin-bottom:8px}
-.stat b{font-size:18px}
-.tx{padding:14px 0;border-bottom:1px solid var(--line);font-size:13px}
-footer{text-align:center;color:var(--muted);font-size:11px;margin-top:35px;line-height:1.6}
-@media(max-width:600px){
- main{padding:25px 13px 50px}.panel{padding:18px}
- .phrase-grid{grid-template-columns:repeat(2,1fr)}
- .stats{grid-template-columns:1fr}
+button:hover{filter:brightness(1.08)}
+button.secondary{
+  background:#202c3e;color:var(--text);border:1px solid var(--border);
+}
+button.danger{background:#3a1c25;color:#ffaaaa}
+.message{font-size:13px;color:var(--muted);margin-top:12px;min-height:18px}
+.wallets{display:grid;gap:12px}
+.wallet{
+  background:var(--panel2);border:1px solid var(--border);
+  border-radius:13px;padding:16px;
+  display:flex;align-items:center;justify-content:space-between;gap:14px;
+}
+.wallet-name{font-weight:800}
+.wallet-address{
+  color:var(--muted);font-size:12px;overflow-wrap:anywhere;margin-top:7px;
+}
+.wallet-balance{font-weight:800;text-align:right}
+.wallet-actions{display:flex;gap:8px;margin-top:10px;justify-content:flex-end}
+.wallet-actions button{padding:8px 11px;font-size:12px}
+.status{
+  display:inline-block;padding:5px 9px;border-radius:20px;
+  background:#352b18;color:var(--gold);font-size:11px;margin-top:8px;
+}
+.empty{
+  text-align:center;padding:30px;color:var(--muted);
+  border:1px dashed var(--border);border-radius:12px;
+}
+.tx-row{
+  display:flex;justify-content:space-between;gap:12px;
+  padding:14px 0;border-bottom:1px solid var(--border);
+}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:25px}
+@media(max-width:700px){
+  .form-grid{grid-template-columns:1fr}
+  .stats{grid-template-columns:1fr}
+  .wallet{align-items:flex-start;flex-direction:column}
+  .wallet-balance{text-align:left}
+  .wallet-actions{justify-content:flex-start}
+  h1{font-size:25px}
 }
 </style>
 </head>
 <body>
 
 <header>
- <div class="brand">
-  <div class="logo">CHW</div>
-  <div>
-   <b>CROATIAN HYPERCOIN</b>
-   <small>WALLET</small>
+  <div class="nav">
+    <div class="brand">
+      <div class="logo">CCW</div>
+      <div>
+        CROATIA CRYPTO WATCHLIST
+        <small>BLOCKCHAIN PORTFOLIO TRACKER</small>
+      </div>
+    </div>
+    <div class="network-pill">● MULTI-CHAIN</div>
   </div>
- </div>
- <div class="network">● HRC MAINNET</div>
 </header>
 
 <main>
- <div class="hero">
-  <div class="eyebrow">YOUR HRC · YOUR KEYS</div>
-  <h1>Croatian <span>Hypercoin</span> Wallet</h1>
-  <p>Jednostavan samostalni wallet za Hypercoin.</p>
- </div>
+  <h1>Crypto portfolio</h1>
+  <p class="subtitle">Prati svoje javne blockchain adrese na jednom mjestu.</p>
 
- <div class="notice">
-  <b>Razvojna verzija.</b> Ovaj prototip još nije potvrđen kao kompatibilan s Hypercoin mainnetom. Generiranje adresa, čitanje blockchaina i sigurnost moraju se testirati prije korištenja stvarnih sredstava. Slanje HRC-a nije implementirano.
- </div>
-
- <section id="auth" class="panel auth">
-  <div class="tabs">
-   <button class="tab active" id="createTab">Create wallet</button>
-   <button class="tab" id="loginTab">Login</button>
-  </div>
-
-  <div id="createView">
-   <h2>Stvori novi wallet</h2>
-   <p class="sub">Generiraj novu 12-word recovery frazu.</p>
-   <button class="btn full" id="generateBtn">Generate wallet</button>
-
-   <div id="phraseBox" class="hidden">
-    <div class="warning">
-     Zapiši svih 12 riječi pravilnim redoslijedom. Nemoj ih slati nikome. Tko ima frazu, može kontrolirati sredstva.
+  <section class="panel">
+    <div class="label">UKUPNA VRIJEDNOST PORTFELJA</div>
+    <div class="total" id="totalValue">— EUR</div>
+    <div class="muted" id="portfolioStatus">
+      Čekamo povezivanje s blockchain API servisima.
     </div>
-    <div id="words" class="phrase-grid"></div>
-    <button class="btn secondary full" id="copyPhrase">Copy recovery phrase</button>
-    <label>
-     <input type="checkbox" id="savedCheck" style="width:auto">
-     Sigurno sam zapisao recovery frazu.
-    </label>
-    <button class="btn full" id="openWalletBtn" disabled>Open my wallet</button>
-   </div>
-  </div>
+    <div class="stats">
+      <div class="stat">
+        <span class="muted">Praćene adrese</span>
+        <strong id="addressCount">0</strong>
+      </div>
+      <div class="stat">
+        <span class="muted">Podržane mreže</span>
+        <strong>6</strong>
+      </div>
+      <div class="stat">
+        <span class="muted">Transakcije</span>
+        <strong id="txCount">—</strong>
+      </div>
+    </div>
+  </section>
 
-  <div id="loginView" class="hidden">
-   <h2>Otključaj wallet</h2>
-   <p class="sub">Unesi svoju recovery frazu.</p>
-   <label for="phraseInput">12 recovery words</label>
-   <textarea id="phraseInput" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="word1 word2 word3 ..."></textarea>
-   <button class="btn full" id="loginBtn">Unlock wallet</button>
-  </div>
-  <div class="status" id="authStatus"></div>
- </section>
+  <section class="panel">
+    <h2>＋ Dodaj javnu adresu</h2>
+    <div class="form-grid">
+      <select id="chain">
+        <option value="bitcoin">Bitcoin (BTC)</option>
+        <option value="ethereum">Ethereum (ETH)</option>
+        <option value="solana">Solana (SOL)</option>
+        <option value="tron">Tron (TRX)</option>
+        <option value="bsc">BNB Smart Chain (BNB)</option>
+        <option value="hypercoin">Hypercoin (HRC)</option>
+      </select>
+      <input id="address" placeholder="Zalijepi svoju javnu adresu..." autocomplete="off">
+      <button id="addButton">Dodaj adresu</button>
+    </div>
+    <div class="message" id="formMessage">
+      Unesi samo javnu adresu. Nikada ne unositi seed phrase ili privatni ključ.
+    </div>
+  </section>
 
- <section id="dashboard" class="hidden">
-  <div class="topbar">
-   <div>
-    <h2>My HRC wallet</h2>
-    <div class="hint">Hypercoin Mainnet</div>
-   </div>
-   <button class="btn secondary" id="lockBtn">Lock wallet</button>
-  </div>
+  <section class="panel">
+    <h2>Moje adrese</h2>
+    <div class="wallets" id="walletList"></div>
+  </section>
 
-  <div class="panel">
-   <div class="eyebrow">YOUR BALANCE</div>
-   <div class="balance" id="balance">-- HRC</div>
-   <div class="hint" id="balanceStatus">Stanje još nije dohvaćeno.</div>
-
-   <div class="stats">
-    <div class="stat"><small>COIN</small><b>Hypercoin (HRC)</b></div>
-    <div class="stat"><small>NETWORK</small><b>Mainnet</b></div>
-   </div>
-  </div>
-
-  <div class="panel" style="margin-top:16px">
-   <h2>Receive HRC</h2>
-   <p class="sub">Tvoja adresa za primanje Hypercoina.</p>
-   <div class="address" id="walletAddress">Adresa još nije dostupna.</div>
-   <button class="btn secondary full" id="copyAddressBtn">Copy address</button>
-  </div>
-
-  <div class="panel" style="margin-top:16px">
-   <h2>Transactions</h2>
-   <p class="sub">Povijest transakcija bit će prikazana kada povežemo provjereni Hypercoin API.</p>
-   <div id="transactions">
-    <div class="tx muted">Nema učitanih transakcija.</div>
-   </div>
-  </div>
-
-  <div class="notice">
-   <b>Slanje još nije dostupno.</b> Nećemo omogućiti slanje dok ne potvrdimo HRC format transakcija i način sigurnog potpisivanja.
-  </div>
- </section>
-
- <footer>
-  CROATIAN HYPERCOIN WALLET · CHW<br>
-  Neovisni projekt zajednice. Nije službeni Hypercoin proizvod.
- </footer>
+  <section class="panel">
+    <h2>Posljednje transakcije</h2>
+    <div id="transactions" class="empty">
+      Dodaj adresu i poveži blockchain API kako bi se prikazale transakcije.
+    </div>
+  </section>
 </main>
 
-<script type="module">
-import * as bip39 from "https://esm.sh/bip39@3.1.0";
-import { HDKey } from "https://esm.sh/@scure/bip32@1.4.0";
-import { sha256 } from "https://esm.sh/@noble/hashes@1.4.0/sha256";
-import { ripemd160 } from "https://esm.sh/@noble/hashes@1.4.0/ripemd160";
+<footer>
+  CROATIA CRYPTO WATCHLIST · Public blockchain data only
+  <br><br>
+  CCW ne čuva kriptovalute i ne traži privatne ključeve.
+</footer>
 
-const $ = id => document.getElementById(id);
+<script>
+const STORAGE_KEY = "ccw_watchlist_v1";
 
-let recoveryPhrase = "";
-let walletAddress = "";
-let privateSeed = null;
-
-function status(message){
- $("authStatus").textContent = message;
-}
-
-function showTab(tab){
- const create = tab === "create";
- $("createView").classList.toggle("hidden",!create);
- $("loginView").classList.toggle("hidden",create);
- $("createTab").classList.toggle("active",create);
- $("loginTab").classList.toggle("active",!create);
- status("");
-}
-
-$("createTab").onclick = () => showTab("create");
-$("loginTab").onclick = () => showTab("login");
-
-function hex(bytes){
- return Array.from(bytes,b=>b.toString(16).padStart(2,"0")).join("");
-}
-
-function concat(...arrays){
- const result = new Uint8Array(arrays.reduce((n,a)=>n+a.length,0));
- let offset=0;
- for(const arr of arrays){result.set(arr,offset);offset+=arr.length;}
- return result;
-}
-
-function base58(bytes){
- const alphabet="123456789ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz";
- let digits=[0];
- for(const byte of bytes){
-  let carry=byte;
-  for(let i=0;i<digits.length;i++){
-   carry+=digits[i]<<8;
-   digits[i]=carry%58;
-   carry=Math.floor(carry/58);
+const NETWORKS = {
+  bitcoin: {
+    name:"Bitcoin", symbol:"BTC",
+    explorer:"https://mempool.space/address/",
+    validate:a => /^(1|3)[a-km-zA-HJ-NP-Z1-9]{25,34}$/.test(a)
+      || /^bc1[ac-hj-np-z02-9]{11,87}$/i.test(a)
+  },
+  ethereum: {
+    name:"Ethereum", symbol:"ETH",
+    explorer:"https://etherscan.io/address/",
+    validate:a => /^0x[a-fA-F0-9]{40}$/.test(a)
+  },
+  solana: {
+    name:"Solana", symbol:"SOL",
+    explorer:"https://solscan.io/account/",
+    validate:a => /^[1-9A-HJ-NP-Za-km-z]{32,44}$/.test(a)
+  },
+  tron: {
+    name:"Tron", symbol:"TRX",
+    explorer:"https://tronscan.org/#/address/",
+    validate:a => /^T[1-9A-HJ-NP-Za-km-z]{33}$/.test(a)
+  },
+  bsc: {
+    name:"BNB Smart Chain", symbol:"BNB",
+    explorer:"https://bscscan.com/address/",
+    validate:a => /^0x[a-fA-F0-9]{40}$/.test(a)
+  },
+  hypercoin: {
+    name:"Hypercoin", symbol:"HRC",
+    explorer:"https://explorer.hypercoin.network/address/",
+    validate:a => /^(1|3)[a-km-zA-HJ-NP-Z1-9]{25,34}$/.test(a)
   }
-  while(carry){digits.push(carry%58);carry=Math.floor(carry/58);}
- }
- let result="";
- for(let i=0;i<bytes.length&&bytes[i]===0;i++)result+="1";
- for(let i=digits.length-1;i>=0;i--)result+=alphabet[digits[i]];
- return result;
+};
+
+let wallets = loadWallets();
+
+function loadWallets(){
+  try {
+    const data = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+    return Array.isArray(data) ? data : [];
+  } catch {
+    return [];
+  }
 }
 
-async function derivePrototypeAddress(phrase){
- const seed=await bip39.mnemonicToSeed(phrase);
- const root=HDKey.fromMasterSeed(seed);
- const node=root.derive("m/44'/0'/0'/0/0");
- const pub=node.publicKey;
- const hash160=ripemd160(sha256(pub));
-
- // Bitcoin-style Base58Check address is only a placeholder here.
- // Hypercoin's actual address version bytes must be confirmed from its Core source.
- const payload=concat(new Uint8Array([0]),hash160);
- const checksum=sha256(sha256(payload)).slice(0,4);
- return base58(concat(payload,checksum));
+function saveWallets(){
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(wallets));
 }
 
-function renderWords(phrase){
- const words=phrase.split(" ");
- $("words").innerHTML="";
- words.forEach((word,index)=>{
-  const div=document.createElement("div");
-  div.className="word";
-  const em=document.createElement("em");
-  em.textContent=String(index+1).padStart(2,"0");
-  div.append(em,document.createTextNode(word));
-  $("words").appendChild(div);
- });
+function escapeHTML(value){
+  return String(value).replace(/[&<>"']/g, c => ({
+    "&":"&amp;","<":"&lt;",">":"&gt;",
+    '"':"&quot;","'":"&#39;"
+  })[c]);
 }
 
-$("generateBtn").onclick=async()=>{
- try{
-  status("Generiram recovery frazu...");
-  const entropy=crypto.getRandomValues(new Uint8Array(16));
-  recoveryPhrase=bip39.entropyToMnemonic(entropy);
-  renderWords(recoveryPhrase);
-  $("phraseBox").classList.remove("hidden");
-  $("savedCheck").checked=false;
-  $("openWalletBtn").disabled=true;
-  status("Recovery fraza je generirana.");
- }catch(e){status("Greška: "+e.message);}
-};
+function addWallet(){
+  const chain = document.getElementById("chain").value;
+  const input = document.getElementById("address");
+  const address = input.value.trim();
+  const network = NETWORKS[chain];
+  const message = document.getElementById("formMessage");
 
-$("savedCheck").onchange=()=>{
- $("openWalletBtn").disabled=!$("savedCheck").checked;
-};
+  if(!address){
+    message.textContent = "Unesi javnu adresu.";
+    return;
+  }
 
-$("copyPhrase").onclick=async()=>{
- try{
-  await navigator.clipboard.writeText(recoveryPhrase);
-  status("Recovery fraza kopirana. Čuvaj je na sigurnom.");
- }catch(e){status("Kopiranje nije uspjelo.");}
-};
+  if(!network.validate(address)){
+    message.textContent = "Format adrese nije prepoznat za odabranu mrežu.";
+    return;
+  }
 
-async function openWallet(phrase){
- status("Provjeravam recovery frazu...");
- if(!bip39.validateMnemonic(phrase)){
-  status("Recovery fraza nije valjana. Provjeri riječi i redoslijed.");
-  return;
- }
+  const exists = wallets.some(w =>
+    w.chain === chain && w.address.toLowerCase() === address.toLowerCase()
+  );
 
- try{
-  const address=await derivePrototypeAddress(phrase);
-  recoveryPhrase=phrase;
-  walletAddress=address;
-  privateSeed=await bip39.mnemonicToSeed(phrase);
+  if(exists){
+    message.textContent = "Ova adresa već je dodana.";
+    return;
+  }
 
-  $("walletAddress").textContent=address;
-  $("balance").textContent="Nije dostupno";
-  $("balanceStatus").textContent="Čekamo provjereni Hypercoin blockchain API.";
-  $("auth").classList.add("hidden");
-  $("dashboard").classList.remove("hidden");
- }catch(e){
-  status("Wallet nije otvoren: "+e.message);
- }
+  wallets.push({
+    id: crypto.randomUUID ? crypto.randomUUID() : String(Date.now()),
+    chain,
+    address,
+    addedAt: new Date().toISOString(),
+    balance: null,
+    transactions: [],
+    status: "Čeka API povezivanje"
+  });
+
+  saveWallets();
+  input.value = "";
+  message.textContent = "Adresa je dodana u tvoju lokalnu watchlistu.";
+  render();
 }
 
-$("openWalletBtn").onclick=()=>openWallet(recoveryPhrase);
+function removeWallet(id){
+  wallets = wallets.filter(w => w.id !== id);
+  saveWallets();
+  render();
+}
 
-$("loginBtn").onclick=()=>{
- const phrase=$("phraseInput").value.trim().toLowerCase().replace(/\s+/g," ");
- openWallet(phrase);
-};
+function render(){
+  const list = document.getElementById("walletList");
+  document.getElementById("addressCount").textContent = wallets.length;
 
-$("copyAddressBtn").onclick=async()=>{
- try{
-  await navigator.clipboard.writeText(walletAddress);
-  $("balanceStatus").textContent="Adresa kopirana.";
- }catch(e){
-  $("balanceStatus").textContent="Kopiranje nije uspjelo.";
- }
-};
+  if(wallets.length === 0){
+    list.innerHTML = '<div class="empty">Još nema dodanih adresa.</div>';
+  } else {
+    list.innerHTML = wallets.map(w => {
+      const n = NETWORKS[w.chain];
+      return `
+        <div class="wallet">
+          <div style="min-width:0;flex:1">
+            <div class="wallet-name">${n.name} (${n.symbol})</div>
+            <div class="wallet-address">${escapeHTML(w.address)}</div>
+            <div class="status">${escapeHTML(w.status)}</div>
+          </div>
+          <div class="wallet-balance">
+            ${w.balance === null ? "—" : escapeHTML(w.balance)}
+            <div class="wallet-actions">
+              <button class="secondary" onclick="openExplorer('${w.id}')">Explorer</button>
+              <button class="danger" onclick="removeWallet('${w.id}')">Ukloni</button>
+            </div>
+          </div>
+        </div>`;
+    }).join("");
+  }
 
-$("lockBtn").onclick=()=>{
- recoveryPhrase="";
- walletAddress="";
- privateSeed=null;
- $("phraseInput").value="";
- $("dashboard").classList.add("hidden");
- $("auth").classList.remove("hidden");
- $("phraseBox").classList.add("hidden");
- $("savedCheck").checked=false;
- showTab("create");
- status("Wallet je zaključan.");
-};
+  document.getElementById("transactions").innerHTML =
+    '<div class="empty">Povijest transakcija bit će prikazana nakon povezivanja API-ja.</div>';
+
+  document.getElementById("txCount").textContent = "—";
+}
+
+function openExplorer(id){
+  const wallet = wallets.find(w => w.id === id);
+  if(!wallet) return;
+  const url = NETWORKS[wallet.chain].explorer +
+    encodeURIComponent(wallet.address);
+  window.open(url, "_blank", "noopener,noreferrer");
+}
+
+/*
+  BACKEND INTEGRACIJA — SLJEDEĆA FAZA
+
+  Očekivani endpoint:
+  GET /api/wallets/{chain}/{address}
+
+  Očekivani odgovor:
+  {
+    "success": true,
+    "chain": "hypercoin",
+    "address": "...",
+    "balance": "1.00000000",
+    "symbol": "HRC",
+    "transactions": [
+      {
+        "txid": "...",
+        "type": "received",
+        "amount": "1.00000000",
+        "timestamp": 0,
+        "confirmations": 1
+      }
+    ]
+  }
+
+  API ključevi i tajne moraju ostati na backendu,
+  nikada u ovom javnom HTML dokumentu.
+*/
+
+async function refreshWallets(){
+  // Ne prikazujemo izmišljene podatke.
+  // Ovdje će se u sljedećoj fazi pozivati naš backend.
+  document.getElementById("portfolioStatus").textContent =
+    "Watchlista je spremljena. Blockchain API još nije povezan.";
+}
+
+document.getElementById("addButton").addEventListener("click", addWallet);
+document.getElementById("address").addEventListener("keydown", e => {
+  if(e.key === "Enter") addWallet();
+});
+
+render();
+refreshWallets();
+setInterval(refreshWallets, 30000);
 </script>
 </body>
 </html>
