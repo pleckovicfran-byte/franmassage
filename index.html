@@ -1,1414 +1,371 @@
+
 <!DOCTYPE html>
 <html lang="hr">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>IGC - Invest Gold Croatia</title>
-
-<script>
-const SUPABASE_URL = "https://gvxlszaypcrrwiwujeyp.supabase.co";
-const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_SVHXwOzLthN_ECfwhevugg_Zk99bmJo";
-
-// Rezervna cijena ako se cijena ne uspije učitati iz baze.
-const IGC_PRICE_FALLBACK = 101.21;
-</script>
-
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-
+<meta name="theme-color" content="#090b10">
+<title>Croatian Hypercoin Wallet</title>
 <style>
-* {
-    box-sizing: border-box;
-    margin: 0;
-    padding: 0;
+:root{
+ --bg:#090b10;--panel:#141a25;--panel2:#1b2331;
+ --gold:#e5b95c;--gold2:#f8df9c;--muted:#9ba6b8;
+ --line:#2b3547;--green:#4bd49b;--red:#ff7777;
 }
-
-:root {
-    --gold: #d7ad55;
-    --gold-light: #f2d28b;
-    --panel: #15171c;
-    --border: #292b31;
-    --muted: #92949e;
+*{box-sizing:border-box}
+body{
+ margin:0;background:radial-gradient(circle at 50% -10%,#30271a,#090b10 48%);
+ color:#f5f6fa;font-family:Arial,system-ui,sans-serif;min-height:100vh
 }
-
-body {
-    background: #0c0d10;
-    color: #f5f5f5;
-    font-family: Arial, sans-serif;
-    min-height: 100vh;
+header{
+ height:75px;border-bottom:1px solid var(--line);
+ display:flex;align-items:center;justify-content:space-between;
+ padding:0 max(20px,calc((100vw - 1100px)/2));
+ background:#0b0e15dd;position:sticky;top:0;z-index:5;
+ backdrop-filter:blur(12px)
 }
-
-header {
-    min-height: 75px;
-    border-bottom: 1px solid var(--border);
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 12px 7%;
-    gap: 15px;
+.brand{display:flex;align-items:center;gap:12px}
+.logo{
+ width:43px;height:43px;border-radius:13px;
+ background:linear-gradient(145deg,#f8df9c,#a97826);
+ display:grid;place-items:center;color:#17120a;font-weight:900
 }
-
-.brand {
-    display: flex;
-    align-items: center;
-    gap: 12px;
+.brand b{letter-spacing:1.5px}
+.brand small{display:block;color:var(--muted);font-size:10px;letter-spacing:2px;margin-top:4px}
+.network{font-size:11px;color:var(--green);border:1px solid #275c49;border-radius:30px;padding:8px 12px}
+main{max-width:1050px;margin:auto;padding:40px 20px 70px}
+.hero{text-align:center;margin:15px 0 30px}
+.eyebrow{color:var(--gold);font-size:11px;letter-spacing:3px;font-weight:bold}
+h1{font-size:clamp(30px,5vw,47px);margin:12px 0 8px;letter-spacing:-1.5px}
+h1 span{color:var(--gold2)}
+.hero p{color:var(--muted)}
+.panel{
+ background:linear-gradient(145deg,#171e2a,#111722);
+ border:1px solid var(--line);border-radius:18px;padding:24px;
+ box-shadow:0 18px 50px #0004
 }
-
-.brand-logo {
-    width: 43px;
-    height: 43px;
-    border: 1px solid var(--gold);
-    border-radius: 11px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    color: var(--gold);
-    font-size: 19px;
-    font-weight: bold;
+.auth{max-width:600px;margin:auto}
+.tabs{display:flex;gap:8px;margin-bottom:22px}
+.tab{
+ flex:1;background:#202737;border:1px solid var(--line);
+ color:#c6cedb;border-radius:10px;padding:12px;cursor:pointer;font-weight:bold
 }
-
-.brand h2 {
-    font-size: 18px;
-    letter-spacing: 1px;
+.tab.active{background:#332a19;border-color:#967438;color:var(--gold2)}
+h2{font-size:21px;margin:0 0 8px}
+.sub{color:var(--muted);font-size:13px;line-height:1.5}
+label{display:block;color:#c5ccda;font-size:12px;font-weight:bold;margin:14px 0 8px}
+input,textarea{
+ width:100%;background:#0c111a;border:1px solid #303a4d;
+ color:white;border-radius:10px;padding:14px;font:inherit;outline:none
 }
-
-.brand p {
-    color: var(--muted);
-    font-size: 10px;
-    margin-top: 4px;
-    letter-spacing: 2px;
+textarea{min-height:100px;resize:vertical}
+input:focus,textarea:focus{border-color:var(--gold)}
+.btn{
+ border:0;border-radius:10px;padding:13px 17px;font-weight:bold;
+ cursor:pointer;background:linear-gradient(135deg,#f3d48c,#c18d36);color:#1b160d
 }
-
-.header-label {
-    color: var(--gold);
-    font-size: 12px;
-    border: 1px solid #554525;
-    padding: 9px 13px;
-    border-radius: 20px;
+.btn.secondary{background:#242d3c;color:#e5eaf2;border:1px solid #3a465b}
+.btn.full{width:100%;margin-top:16px}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.hidden{display:none!important}
+.hint{font-size:12px;color:var(--muted);line-height:1.5}
+.notice{
+ border:1px solid #745b29;background:#211b10;color:#e8d4a7;
+ padding:14px 16px;border-radius:12px;font-size:13px;line-height:1.55;margin:22px 0
 }
-
-.account-area {
-    display: flex;
-    align-items: center;
-    gap: 12px;
+.phrase-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:16px 0}
+.word{background:#0c111a;border:1px solid #394355;border-radius:9px;padding:11px;font-size:13px}
+.word em{color:var(--gold);font-style:normal;margin-right:8px}
+.warning{color:#ffd58b;font-size:12px;background:#2b2113;border-radius:9px;padding:12px;line-height:1.5}
+.status{font-size:12px;color:var(--muted);margin-top:12px;min-height:18px}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:20px}
+.asset{
+ background:#0d131e;border:1px solid var(--line);
+ border-radius:15px;padding:20px;margin:16px 0
 }
-
-.account-email {
-    color: var(--muted);
-    font-size: 12px;
-    max-width: 180px;
-    overflow: hidden;
-    text-overflow: ellipsis;
+.balance{font-size:30px;font-weight:bold;color:var(--gold2);margin:14px 0 4px;overflow-wrap:anywhere}
+.address{
+ background:#090e16;border:1px solid #354056;border-radius:10px;
+ padding:14px;overflow-wrap:anywhere;font-size:12px;color:#dce4f2;line-height:1.6
 }
-
-.logout-btn {
-    background: #252831;
-    color: white;
-    padding: 9px 13px;
-    font-size: 12px;
-}
-
-.container {
-    max-width: 1050px;
-    margin: auto;
-    padding: 45px 22px;
-}
-
-.intro {
-    margin-bottom: 30px;
-}
-
-.intro h1 {
-    font-size: 29px;
-    margin-bottom: 9px;
-}
-
-.intro h1 span {
-    color: var(--gold);
-}
-
-.intro p {
-    color: var(--muted);
-    font-size: 14px;
-}
-
-.price-card {
-    background: linear-gradient(120deg, #1d1b16, #17181b);
-    border: 1px solid #554525;
-    border-radius: 15px;
-    padding: 27px;
-    margin-bottom: 20px;
-}
-
-.price-label {
-    color: var(--muted);
-    font-size: 13px;
-}
-
-.price-value {
-    font-size: 38px;
-    color: var(--gold-light);
-    font-weight: bold;
-    margin: 13px 0;
-}
-
-.price-sub {
-    color: #9c9b95;
-    font-size: 12px;
-}
-
-.grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 18px;
-    margin-bottom: 20px;
-}
-
-.card {
-    background: var(--panel);
-    border: 1px solid var(--border);
-    border-radius: 13px;
-    padding: 23px;
-}
-
-.card h3 {
-    font-size: 16px;
-    margin-bottom: 20px;
-}
-
-.balance {
-    font-size: 29px;
-    color: var(--gold-light);
-    font-weight: bold;
-    margin-bottom: 8px;
-    overflow-wrap: anywhere;
-}
-
-.balance-eur {
-    color: var(--muted);
-    font-size: 13px;
-}
-
-.fee {
-    color: #38c995;
-    font-size: 12px;
-    margin-top: 15px;
-}
-
-.actions {
-    display: flex;
-    gap: 10px;
-    margin-top: 20px;
-}
-
-button {
-    cursor: pointer;
-    font-size: 14px;
-    font-weight: bold;
-    border: 0;
-    border-radius: 8px;
-    padding: 13px 18px;
-}
-
-button:hover {
-    opacity: .85;
-}
-
-button:disabled {
-    opacity: .5;
-    cursor: not-allowed;
-}
-
-.buy-btn {
-    background: var(--gold);
-    color: #17130b;
-    flex: 1;
-}
-
-.sell-btn {
-    background: #252831;
-    color: white;
-    flex: 1;
-}
-
-.form-card {
-    display: none;
-    margin-bottom: 20px;
-}
-
-.form-card.active {
-    display: block;
-}
-
-label {
-    display: block;
-    font-size: 13px;
-    color: #b7b8bf;
-    margin: 16px 0 8px;
-}
-
-input {
-    width: 100%;
-    padding: 14px;
-    background: #0e1015;
-    border: 1px solid #333640;
-    border-radius: 8px;
-    color: white;
-    font-size: 15px;
-    outline: none;
-}
-
-input:focus {
-    border-color: var(--gold);
-}
-
-.preview {
-    background: #202016;
-    border: 1px solid #514526;
-    border-radius: 8px;
-    padding: 16px;
-    margin-top: 17px;
-}
-
-.preview p {
-    color: var(--muted);
-    font-size: 12px;
-    margin-bottom: 7px;
-}
-
-.preview strong {
-    color: var(--gold-light);
-    font-size: 23px;
-}
-
-.submit {
-    width: 100%;
-    margin-top: 18px;
-    background: var(--gold);
-    color: #17130b;
-}
-
-.cancel {
-    width: 100%;
-    margin-top: 9px;
-    background: #272a32;
-    color: white;
-}
-
-.history {
-    margin-top: 25px;
-}
-
-.history h3 {
-    margin-bottom: 15px;
-}
-
-.transaction {
-    display: flex;
-    justify-content: space-between;
-    gap: 15px;
-    padding: 15px 0;
-    border-bottom: 1px solid var(--border);
-    font-size: 13px;
-}
-
-.transaction small {
-    display: block;
-    color: var(--muted);
-    margin-top: 5px;
-}
-
-.transaction .amount {
-    text-align: right;
-    color: var(--gold-light);
-}
-
-.empty {
-    color: var(--muted);
-    font-size: 13px;
-    padding: 20px 0;
-}
-
-.notice {
-    background: #171a20;
-    border: 1px solid #343741;
-    border-radius: 9px;
-    padding: 14px;
-    color: #a7a9b2;
-    font-size: 12px;
-    line-height: 1.6;
-    margin-top: 20px;
-}
-
-.auth-card {
-    max-width: 470px;
-    margin: 25px auto;
-}
-
-.auth-card h2 {
-    font-size: 21px;
-    margin-bottom: 8px;
-}
-
-.auth-description {
-    color: var(--muted);
-    font-size: 13px;
-    line-height: 1.5;
-    margin-bottom: 20px;
-}
-
-.auth-tabs {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 8px;
-    margin-bottom: 20px;
-}
-
-.auth-tab {
-    background: #252831;
-    color: #b7b8bf;
-}
-
-.auth-tab.active {
-    background: var(--gold);
-    color: #17130b;
-}
-
-.auth-submit {
-    width: 100%;
-    margin-top: 20px;
-    background: var(--gold);
-    color: #17130b;
-}
-
-.auth-message {
-    display: none;
-    padding: 12px;
-    border-radius: 8px;
-    margin-top: 15px;
-    font-size: 13px;
-    line-height: 1.5;
-}
-
-.auth-message.show {
-    display: block;
-}
-
-.auth-message.error {
-    background: #351c1c;
-    border: 1px solid #703737;
-    color: #ffaaaa;
-}
-
-.auth-message.success {
-    background: #172b22;
-    border: 1px solid #315c43;
-    color: #9be0b5;
-}
-
-.hidden {
-    display: none !important;
-}
-
-footer {
-    border-top: 1px solid var(--border);
-    padding: 25px;
-    text-align: center;
-    color: #747681;
-    font-size: 12px;
-    line-height: 1.8;
-}
-
-@media(max-width:650px) {
-    header {
-        padding: 12px 17px;
-    }
-
-    .container {
-        padding: 30px 15px;
-    }
-
-    .grid {
-        grid-template-columns: 1fr;
-    }
-
-    .price-value {
-        font-size: 32px;
-    }
-
-    .header-label {
-        font-size: 10px;
-    }
-
-    .account-email {
-        max-width: 100px;
-    }
-
-    .brand h2 {
-        font-size: 14px;
-    }
-
-    .brand p {
-        font-size: 9px;
-    }
-
-    .transaction {
-        font-size: 12px;
-    }
+.address button{margin-top:10px}
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:16px}
+.stat{background:#0d131e;border:1px solid var(--line);padding:16px;border-radius:12px}
+.stat small{display:block;color:var(--muted);margin-bottom:8px}
+.stat b{font-size:18px}
+.tx{padding:14px 0;border-bottom:1px solid var(--line);font-size:13px}
+footer{text-align:center;color:var(--muted);font-size:11px;margin-top:35px;line-height:1.6}
+@media(max-width:600px){
+ main{padding:25px 13px 50px}.panel{padding:18px}
+ .phrase-grid{grid-template-columns:repeat(2,1fr)}
+ .stats{grid-template-columns:1fr}
 }
 </style>
 </head>
-
 <body>
 
 <header>
-    <div class="brand">
-        <div class="brand-logo">IGC</div>
-        <div>
-            <h2>INVEST GOLD</h2>
-            <p>CROATIA</p>
-        </div>
-    </div>
-
-    <div id="headerGuest" class="header-label">
-        IGC PLATFORM
-    </div>
-
-    <div id="headerUser" class="account-area hidden">
-        <span id="accountEmail" class="account-email"></span>
-        <button class="logout-btn" onclick="logout()">
-            Logout
-        </button>
-    </div>
+ <div class="brand">
+  <div class="logo">CHW</div>
+  <div>
+   <b>CROATIAN HYPERCOIN</b>
+   <small>WALLET</small>
+  </div>
+ </div>
+ <div class="network">● HRC MAINNET</div>
 </header>
 
-<main class="container">
+<main>
+ <div class="hero">
+  <div class="eyebrow">YOUR HRC · YOUR KEYS</div>
+  <h1>Croatian <span>Hypercoin</span> Wallet</h1>
+  <p>Jednostavan samostalni wallet za Hypercoin.</p>
+ </div>
 
-    <div class="intro">
-        <h1>Welcome to <span>IGC</span></h1>
-        <p>Invest Gold Croatia · Digital Currency Platform</p>
+ <div class="notice">
+  <b>Razvojna verzija.</b> Ovaj prototip još nije potvrđen kao kompatibilan s Hypercoin mainnetom. Generiranje adresa, čitanje blockchaina i sigurnost moraju se testirati prije korištenja stvarnih sredstava. Slanje HRC-a nije implementirano.
+ </div>
+
+ <section id="auth" class="panel auth">
+  <div class="tabs">
+   <button class="tab active" id="createTab">Create wallet</button>
+   <button class="tab" id="loginTab">Login</button>
+  </div>
+
+  <div id="createView">
+   <h2>Stvori novi wallet</h2>
+   <p class="sub">Generiraj novu 12-word recovery frazu.</p>
+   <button class="btn full" id="generateBtn">Generate wallet</button>
+
+   <div id="phraseBox" class="hidden">
+    <div class="warning">
+     Zapiši svih 12 riječi pravilnim redoslijedom. Nemoj ih slati nikome. Tko ima frazu, može kontrolirati sredstva.
     </div>
-
-    <!-- PUBLIC PRICE: VISIBLE TO EVERYONE -->
-
-    <section class="price-card">
-        <div class="price-label">Current IGC price</div>
-
-        <div class="price-value" id="currentPrice">
-            €101.21
-        </div>
-
-        <div class="price-sub">
-            1 IGC = Current market price
-        </div>
-
-        <div class="fee">
-            ✓ 0% transaction fees
-        </div>
-    </section>
-
-    <!-- LOGIN / SIGN UP -->
-
-    <section id="authSection" class="card auth-card">
-
-        <h2 id="authTitle">Welcome to IGC</h2>
-
-        <p class="auth-description">
-            Log in or create an account to access your IGC balance
-            and transaction history.
-        </p>
-
-        <div class="auth-tabs">
-            <button
-                id="loginTab"
-                class="auth-tab active"
-                onclick="setAuthMode('login')">
-                Login
-            </button>
-
-            <button
-                id="signupTab"
-                class="auth-tab"
-                onclick="setAuthMode('signup')">
-                Sign Up
-            </button>
-        </div>
-
-        <!-- LOGIN -->
-
-        <form id="loginForm">
-
-            <label for="loginEmail">Email address</label>
-            <input
-                type="email"
-                id="loginEmail"
-                placeholder="Enter your email"
-                autocomplete="email"
-                required
-            >
-
-            <label for="loginPassword">Password</label>
-            <input
-                type="password"
-                id="loginPassword"
-                placeholder="Enter your password"
-                autocomplete="current-password"
-                required
-            >
-
-            <button type="submit" class="auth-submit">
-                Login to IGC
-            </button>
-
-        </form>
-
-        <!-- SIGN UP -->
-
-        <form id="signupForm" class="hidden">
-
-            <label for="signupEmail">Email address</label>
-            <input
-                type="email"
-                id="signupEmail"
-                placeholder="Enter your email"
-                autocomplete="email"
-                required
-            >
-
-            <label for="signupPassword">Password</label>
-            <input
-                type="password"
-                id="signupPassword"
-                placeholder="Create a password"
-                autocomplete="new-password"
-                minlength="6"
-                required
-            >
-
-            <label for="confirmPassword">Confirm password</label>
-            <input
-                type="password"
-                id="confirmPassword"
-                placeholder="Repeat your password"
-                autocomplete="new-password"
-                minlength="6"
-                required
-            >
-
-            <button type="submit" class="auth-submit">
-                Create IGC Account
-            </button>
-
-        </form>
-
-        <div id="authMessage" class="auth-message"></div>
-
-    </section>
-
-    <!-- PRIVATE DASHBOARD: ONLY LOGGED-IN USERS -->
-
-    <section id="dashboard" class="hidden">
-
-        <div class="grid">
-
-            <section class="card">
-
-                <h3>Your IGC Balance</h3>
-
-                <div class="balance" id="balance">
-                    0.000000 IGC
-                </div>
-
-                <div class="balance-eur" id="balanceEur">
-                    Equivalent: €0.00
-                </div>
-
-                <div class="fee">
-                    0% fees
-                </div>
-
-                <div class="actions">
-
-                    <button class="buy-btn" onclick="openBuy()">
-                        Buy IGC
-                    </button>
-
-                    <button class="sell-btn" onclick="openSell()">
-                        Sell IGC
-                    </button>
-
-                </div>
-
-            </section>
-
-            <section class="card">
-
-                <h3>IGC Information</h3>
-
-                <div class="price-label">Currency name</div>
-                <p style="margin-top:7px;margin-bottom:17px">
-                    Invest Gold Croatia
-                </p>
-
-                <div class="price-label">Currency ticker</div>
-                <p style="margin-top:7px;margin-bottom:17px">
-                    IGC
-                </p>
-
-                <div class="price-label">Transaction fee</div>
-                <p style="color:#38c995;margin-top:7px">
-                    0.00%
-                </p>
-
-            </section>
-
-        </div>
-
-        <!-- BUY FORM -->
-
-        <section class="card form-card" id="buyForm">
-
-            <h3>Buy IGC</h3>
-
-            <label for="buyAmount">Amount in EUR (€)</label>
-
-            <input
-                type="number"
-                id="buyAmount"
-                min="0.01"
-                step="0.01"
-                placeholder="Enter amount in EUR"
-            >
-
-            <div class="preview">
-
-                <p>You will receive</p>
-
-                <strong id="buyPreview">
-                    0.000000 IGC
-                </strong>
-
-                <p style="margin-top:10px">
-                    Transaction fee: 0.00%
-                </p>
-
-            </div>
-
-            <button class="submit" id="buySubmit" onclick="buyIGC()">
-                Confirm purchase
-            </button>
-
-            <button class="cancel" onclick="closeForms()">
-                Cancel
-            </button>
-
-        </section>
-
-        <!-- SELL FORM -->
-
-        <section class="card form-card" id="sellForm">
-
-            <h3>Sell IGC</h3>
-
-            <label for="sellAmount">Amount of IGC</label>
-
-            <input
-                type="number"
-                id="sellAmount"
-                min="0.000001"
-                step="0.000001"
-                placeholder="Enter IGC amount"
-            >
-
-            <label for="btcAddress">Your Bitcoin address</label>
-
-            <input
-                type="text"
-                id="btcAddress"
-                placeholder="Enter your BTC address"
-                autocomplete="off"
-            >
-
-            <div class="preview">
-
-                <p>Estimated payout value</p>
-
-                <strong id="sellPreview">
-                    €0.00
-                </strong>
-
-                <p style="margin-top:10px">
-                    Transaction fee: 0.00%
-                </p>
-
-            </div>
-
-            <button class="submit" id="sellSubmit" onclick="sellIGC()">
-                Submit sell request
-            </button>
-
-            <button class="cancel" onclick="closeForms()">
-                Cancel
-            </button>
-
-            <div class="notice">
-                Sale requests are recorded in your IGC account.
-                No Bitcoin transfer or payment is initiated.
-            </div>
-
-        </section>
-
-        <!-- TRANSACTION HISTORY -->
-
-        <section class="card history">
-
-            <h3>Transaction History</h3>
-
-            <div id="history">
-                <div class="empty">
-                    No transactions yet.
-                </div>
-            </div>
-
-        </section>
-
-        <div class="notice">
-            IGC is a digital currency demonstration platform.
-            Purchases and sales shown here are simulated.
-            No real money or Bitcoin is transferred.
-        </div>
-
-    </section>
-
+    <div id="words" class="phrase-grid"></div>
+    <button class="btn secondary full" id="copyPhrase">Copy recovery phrase</button>
+    <label>
+     <input type="checkbox" id="savedCheck" style="width:auto">
+     Sigurno sam zapisao recovery frazu.
+    </label>
+    <button class="btn full" id="openWalletBtn" disabled>Open my wallet</button>
+   </div>
+  </div>
+
+  <div id="loginView" class="hidden">
+   <h2>Otključaj wallet</h2>
+   <p class="sub">Unesi svoju recovery frazu.</p>
+   <label for="phraseInput">12 recovery words</label>
+   <textarea id="phraseInput" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="word1 word2 word3 ..."></textarea>
+   <button class="btn full" id="loginBtn">Unlock wallet</button>
+  </div>
+  <div class="status" id="authStatus"></div>
+ </section>
+
+ <section id="dashboard" class="hidden">
+  <div class="topbar">
+   <div>
+    <h2>My HRC wallet</h2>
+    <div class="hint">Hypercoin Mainnet</div>
+   </div>
+   <button class="btn secondary" id="lockBtn">Lock wallet</button>
+  </div>
+
+  <div class="panel">
+   <div class="eyebrow">YOUR BALANCE</div>
+   <div class="balance" id="balance">-- HRC</div>
+   <div class="hint" id="balanceStatus">Stanje još nije dohvaćeno.</div>
+
+   <div class="stats">
+    <div class="stat"><small>COIN</small><b>Hypercoin (HRC)</b></div>
+    <div class="stat"><small>NETWORK</small><b>Mainnet</b></div>
+   </div>
+  </div>
+
+  <div class="panel" style="margin-top:16px">
+   <h2>Receive HRC</h2>
+   <p class="sub">Tvoja adresa za primanje Hypercoina.</p>
+   <div class="address" id="walletAddress">Adresa još nije dostupna.</div>
+   <button class="btn secondary full" id="copyAddressBtn">Copy address</button>
+  </div>
+
+  <div class="panel" style="margin-top:16px">
+   <h2>Transactions</h2>
+   <p class="sub">Povijest transakcija bit će prikazana kada povežemo provjereni Hypercoin API.</p>
+   <div id="transactions">
+    <div class="tx muted">Nema učitanih transakcija.</div>
+   </div>
+  </div>
+
+  <div class="notice">
+   <b>Slanje još nije dostupno.</b> Nećemo omogućiti slanje dok ne potvrdimo HRC format transakcija i način sigurnog potpisivanja.
+  </div>
+ </section>
+
+ <footer>
+  CROATIAN HYPERCOIN WALLET · CHW<br>
+  Neovisni projekt zajednice. Nije službeni Hypercoin proizvod.
+ </footer>
 </main>
 
-<footer>
-    <strong>IGC – Invest Gold Croatia</strong><br>
-    Digital Currency Platform<br>
-    © 2026 Invest Gold Croatia
-</footer>
+<script type="module">
+import * as bip39 from "https://esm.sh/bip39@3.1.0";
+import { HDKey } from "https://esm.sh/@scure/bip32@1.4.0";
+import { sha256 } from "https://esm.sh/@noble/hashes@1.4.0/sha256";
+import { ripemd160 } from "https://esm.sh/@noble/hashes@1.4.0/ripemd160";
 
-<script>
+const $ = id => document.getElementById(id);
 
-// =====================================
-// SUPABASE CONNECTION
-// =====================================
+let recoveryPhrase = "";
+let walletAddress = "";
+let privateSeed = null;
 
-const supabaseClient = window.supabase.createClient(
-    SUPABASE_URL,
-    SUPABASE_PUBLISHABLE_KEY
-);
+function status(message){
+ $("authStatus").textContent = message;
+}
 
-// =====================================
-// APPLICATION STATE
-// =====================================
+function showTab(tab){
+ const create = tab === "create";
+ $("createView").classList.toggle("hidden",!create);
+ $("loginView").classList.toggle("hidden",create);
+ $("createTab").classList.toggle("active",create);
+ $("loginTab").classList.toggle("active",!create);
+ status("");
+}
 
-let currentUser = null;
+$("createTab").onclick = () => showTab("create");
+$("loginTab").onclick = () => showTab("login");
 
-let igcPrice = IGC_PRICE_FALLBACK;
+function hex(bytes){
+ return Array.from(bytes,b=>b.toString(16).padStart(2,"0")).join("");
+}
 
-let state = {
-    balance: 0,
-    transactions: []
+function concat(...arrays){
+ const result = new Uint8Array(arrays.reduce((n,a)=>n+a.length,0));
+ let offset=0;
+ for(const arr of arrays){result.set(arr,offset);offset+=arr.length;}
+ return result;
+}
+
+function base58(bytes){
+ const alphabet="123456789ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz";
+ let digits=[0];
+ for(const byte of bytes){
+  let carry=byte;
+  for(let i=0;i<digits.length;i++){
+   carry+=digits[i]<<8;
+   digits[i]=carry%58;
+   carry=Math.floor(carry/58);
+  }
+  while(carry){digits.push(carry%58);carry=Math.floor(carry/58);}
+ }
+ let result="";
+ for(let i=0;i<bytes.length&&bytes[i]===0;i++)result+="1";
+ for(let i=digits.length-1;i>=0;i--)result+=alphabet[digits[i]];
+ return result;
+}
+
+async function derivePrototypeAddress(phrase){
+ const seed=await bip39.mnemonicToSeed(phrase);
+ const root=HDKey.fromMasterSeed(seed);
+ const node=root.derive("m/44'/0'/0'/0/0");
+ const pub=node.publicKey;
+ const hash160=ripemd160(sha256(pub));
+
+ // Bitcoin-style Base58Check address is only a placeholder here.
+ // Hypercoin's actual address version bytes must be confirmed from its Core source.
+ const payload=concat(new Uint8Array([0]),hash160);
+ const checksum=sha256(sha256(payload)).slice(0,4);
+ return base58(concat(payload,checksum));
+}
+
+function renderWords(phrase){
+ const words=phrase.split(" ");
+ $("words").innerHTML="";
+ words.forEach((word,index)=>{
+  const div=document.createElement("div");
+  div.className="word";
+  const em=document.createElement("em");
+  em.textContent=String(index+1).padStart(2,"0");
+  div.append(em,document.createTextNode(word));
+  $("words").appendChild(div);
+ });
+}
+
+$("generateBtn").onclick=async()=>{
+ try{
+  status("Generiram recovery frazu...");
+  const entropy=crypto.getRandomValues(new Uint8Array(16));
+  recoveryPhrase=bip39.entropyToMnemonic(entropy);
+  renderWords(recoveryPhrase);
+  $("phraseBox").classList.remove("hidden");
+  $("savedCheck").checked=false;
+  $("openWalletBtn").disabled=true;
+  status("Recovery fraza je generirana.");
+ }catch(e){status("Greška: "+e.message);}
 };
 
-// =====================================
-// FORMATTING
-// =====================================
+$("savedCheck").onchange=()=>{
+ $("openWalletBtn").disabled=!$("savedCheck").checked;
+};
 
-function money(value) {
-    return "€" + Number(value).toLocaleString(
-        "de-DE",
-        {
-            minimumFractionDigits: 2,
-            maximumFractionDigits: 2
-        }
-    );
+$("copyPhrase").onclick=async()=>{
+ try{
+  await navigator.clipboard.writeText(recoveryPhrase);
+  status("Recovery fraza kopirana. Čuvaj je na sigurnom.");
+ }catch(e){status("Kopiranje nije uspjelo.");}
+};
+
+async function openWallet(phrase){
+ status("Provjeravam recovery frazu...");
+ if(!bip39.validateMnemonic(phrase)){
+  status("Recovery fraza nije valjana. Provjeri riječi i redoslijed.");
+  return;
+ }
+
+ try{
+  const address=await derivePrototypeAddress(phrase);
+  recoveryPhrase=phrase;
+  walletAddress=address;
+  privateSeed=await bip39.mnemonicToSeed(phrase);
+
+  $("walletAddress").textContent=address;
+  $("balance").textContent="Nije dostupno";
+  $("balanceStatus").textContent="Čekamo provjereni Hypercoin blockchain API.";
+  $("auth").classList.add("hidden");
+  $("dashboard").classList.remove("hidden");
+ }catch(e){
+  status("Wallet nije otvoren: "+e.message);
+ }
 }
 
-function igcFormat(value) {
-    return Number(value).toLocaleString(
-        "en-US",
-        {
-            minimumFractionDigits: 6,
-            maximumFractionDigits: 6
-        }
-    );
-}
-
-// =====================================
-// PRICE FROM SUPABASE
-// =====================================
-
-async function loadPrice() {
-
-    const { data, error } = await supabaseClient
-        .from("platform_settings")
-        .select("price")
-        .eq("id", 1)
-        .maybeSingle();
-
-    if (!error && data && Number(data.price) > 0) {
-        igcPrice = Number(data.price);
-    }
-
-    document.getElementById("currentPrice").textContent =
-        money(igcPrice);
-
-    updateDashboard();
-}
-
-// =====================================
-// AUTHENTICATION UI
-// =====================================
-
-function setAuthMode(mode) {
-
-    const login = mode === "login";
-
-    document.getElementById("loginForm")
-        .classList.toggle("hidden", !login);
-
-    document.getElementById("signupForm")
-        .classList.toggle("hidden", login);
-
-    document.getElementById("loginTab")
-        .classList.toggle("active", login);
-
-    document.getElementById("signupTab")
-        .classList.toggle("active", !login);
-
-    document.getElementById("authTitle").textContent =
-        login ? "Welcome to IGC" : "Create your IGC Account";
-
-    clearAuthMessage();
-}
-
-function showAuthMessage(message, type) {
-
-    const element = document.getElementById("authMessage");
-
-    element.textContent = message;
-    element.className = "auth-message show " + type;
-}
-
-function clearAuthMessage() {
-
-    const element = document.getElementById("authMessage");
-
-    element.textContent = "";
-    element.className = "auth-message";
-}
-
-// =====================================
-// LOGIN
-// =====================================
-
-document.getElementById("loginForm")
-    .addEventListener("submit", async function(event) {
-
-        event.preventDefault();
-
-        const email = document.getElementById("loginEmail")
-            .value.trim();
-
-        const password = document.getElementById("loginPassword")
-            .value;
-
-        const button = this.querySelector("button[type='submit']");
-
-        button.disabled = true;
-        button.textContent = "Logging in...";
-
-        const { error } = await supabaseClient.auth.signInWithPassword({
-            email,
-            password
-        });
-
-        button.disabled = false;
-        button.textContent = "Login to IGC";
-
-        if (error) {
-            showAuthMessage(error.message, "error");
-            return;
-        }
-
-        clearAuthMessage();
-
-    });
-
-// =====================================
-// SIGN UP
-// =====================================
-
-document.getElementById("signupForm")
-    .addEventListener("submit", async function(event) {
-
-        event.preventDefault();
-
-        const email = document.getElementById("signupEmail")
-            .value.trim();
-
-        const password = document.getElementById("signupPassword")
-            .value;
-
-        const confirmPassword = document.getElementById("confirmPassword")
-            .value;
-
-        if (password.length < 6) {
-            showAuthMessage(
-                "Password must contain at least 6 characters.",
-                "error"
-            );
-            return;
-        }
-
-        if (password !== confirmPassword) {
-            showAuthMessage(
-                "Passwords do not match.",
-                "error"
-            );
-            return;
-        }
-
-        const button = this.querySelector("button[type='submit']");
-
-        button.disabled = true;
-        button.textContent = "Creating account...";
-
-        const { data, error } = await supabaseClient.auth.signUp({
-            email,
-            password
-        });
-
-        button.disabled = false;
-        button.textContent = "Create IGC Account";
-
-        if (error) {
-            showAuthMessage(error.message, "error");
-            return;
-        }
-
-        if (data.session) {
-            showAuthMessage(
-                "Your IGC account has been created successfully.",
-                "success"
-            );
-        } else {
-            showAuthMessage(
-                "Account created! Please check your email and confirm your registration before logging in.",
-                "success"
-            );
-        }
-
-    });
-
-// =====================================
-// SESSION DISPLAY
-// =====================================
-
-function renderSession() {
-
-    const authSection = document.getElementById("authSection");
-    const dashboard = document.getElementById("dashboard");
-
-    const headerGuest = document.getElementById("headerGuest");
-    const headerUser = document.getElementById("headerUser");
-
-    if (currentUser) {
-
-        authSection.classList.add("hidden");
-        dashboard.classList.remove("hidden");
-
-        headerGuest.classList.add("hidden");
-        headerUser.classList.remove("hidden");
-
-        document.getElementById("accountEmail").textContent =
-            currentUser.email || "IGC User";
-
-    } else {
-
-        authSection.classList.remove("hidden");
-        dashboard.classList.add("hidden");
-
-        headerGuest.classList.remove("hidden");
-        headerUser.classList.add("hidden");
-
-        state.balance = 0;
-        state.transactions = [];
-
-        closeForms();
-    }
-}
-
-// =====================================
-// LOAD USER DATA FROM SUPABASE
-// =====================================
-
-async function loadAccountData() {
-
-    if (!currentUser) return;
-
-    const userId = currentUser.id;
-
-    const { data: balanceData, error: balanceError } =
-        await supabaseClient
-            .from("balances")
-            .select("amount")
-            .eq("user_id", userId)
-            .maybeSingle();
-
-    if (balanceError) {
-        console.error(balanceError);
-        alert("Could not load your IGC balance.");
-        return;
-    }
-
-    if (!balanceData) {
-        alert(
-            "Your IGC balance account was not found. Please contact support."
-        );
-        return;
-    }
-
-    const { data: transactions, error: transactionError } =
-        await supabaseClient
-            .from("transactions")
-            .select("id, type, amount, eur, price, address, created_at")
-            .eq("user_id", userId)
-            .order("created_at", { ascending: false })
-            .limit(100);
-
-    if (transactionError) {
-        console.error(transactionError);
-        alert("Could not load your transaction history.");
-        return;
-    }
-
-    // Only data returned by Supabase is used.
-    state.balance = Number(balanceData.amount) || 0;
-    state.transactions = transactions || [];
-
-    updateDashboard();
-}
-
-// =====================================
-// DASHBOARD
-// =====================================
-
-function updateDashboard() {
-
-    document.getElementById("currentPrice").textContent =
-        money(igcPrice);
-
-    document.getElementById("balance").textContent =
-        igcFormat(state.balance) + " IGC";
-
-    document.getElementById("balanceEur").textContent =
-        "Equivalent: " + money(state.balance * igcPrice);
-
-    updateHistory();
-    updateBuyPreview();
-    updateSellPreview();
-}
-
-// =====================================
-// FORMS
-// =====================================
-
-function openBuy() {
-
-    closeForms();
-
-    document.getElementById("buyForm")
-        .classList.add("active");
-}
-
-function openSell() {
-
-    closeForms();
-
-    document.getElementById("sellForm")
-        .classList.add("active");
-}
-
-function closeForms() {
-
-    document.getElementById("buyForm")
-        .classList.remove("active");
-
-    document.getElementById("sellForm")
-        .classList.remove("active");
-}
-
-// =====================================
-// BUY CALCULATION
-// =====================================
-
-function updateBuyPreview() {
-
-    const amount = Number(
-        document.getElementById("buyAmount").value
-    );
-
-    const result =
-        amount > 0 && igcPrice > 0
-        ? amount / igcPrice
-        : 0;
-
-    document.getElementById("buyPreview").textContent =
-        igcFormat(result) + " IGC";
-}
-
-document.getElementById("buyAmount")
-    .addEventListener("input", updateBuyPreview);
-
-// =====================================
-// SELL CALCULATION
-// =====================================
-
-function updateSellPreview() {
-
-    const amount = Number(
-        document.getElementById("sellAmount").value
-    );
-
-    document.getElementById("sellPreview").textContent =
-        money(amount * igcPrice);
-}
-
-document.getElementById("sellAmount")
-    .addEventListener("input", updateSellPreview);
-
-// =====================================
-// BUY IGC THROUGH SUPABASE RPC
-// =====================================
-
-async function buyIGC() {
-
-    if (!currentUser) {
-        alert("Please log in first.");
-        return;
-    }
-
-    const amount = Number(
-        document.getElementById("buyAmount").value
-    );
-
-    if (!Number.isFinite(amount) || amount <= 0) {
-        alert("Please enter a valid EUR amount.");
-        return;
-    }
-
-    const button = document.getElementById("buySubmit");
-
-    button.disabled = true;
-    button.textContent = "Processing...";
-
-    const { data, error } = await supabaseClient.rpc(
-        "buy_igc",
-        {
-            p_eur: amount
-        }
-    );
-
-    button.disabled = false;
-    button.textContent = "Confirm purchase";
-
-    if (error) {
-        alert("Purchase failed: " + error.message);
-        return;
-    }
-
-    await loadAccountData();
-
-    closeForms();
-
-    document.getElementById("buyAmount").value = "";
-
-    updateBuyPreview();
-
-    alert(
-        "Demo purchase recorded successfully!\n\n" +
-        "Received: " + igcFormat(data.received) + " IGC"
-    );
-}
-
-// =====================================
-// SELL IGC THROUGH SUPABASE RPC
-// =====================================
-
-async function sellIGC() {
-
-    if (!currentUser) {
-        alert("Please log in first.");
-        return;
-    }
-
-    const amount = Number(
-        document.getElementById("sellAmount").value
-    );
-
-    const address = document.getElementById("btcAddress")
-        .value.trim();
-
-    if (!Number.isFinite(amount) || amount <= 0) {
-        alert("Please enter a valid IGC amount.");
-        return;
-    }
-
-    if (amount > state.balance) {
-        alert("Insufficient IGC balance.");
-        return;
-    }
-
-    if (!/^(bc1[a-z0-9]{20,87}|[13][a-km-zA-HJ-NP-Z1-9]{25,34})$/.test(address)) {
-        alert("Please enter a valid Bitcoin address.");
-        return;
-    }
-
-    const button = document.getElementById("sellSubmit");
-
-    button.disabled = true;
-    button.textContent = "Processing...";
-
-    const { data, error } = await supabaseClient.rpc(
-        "sell_igc",
-        {
-            p_amount: amount,
-            p_address: address
-        }
-    );
-
-    button.disabled = false;
-    button.textContent = "Submit sell request";
-
-    if (error) {
-        alert("Sale request failed: " + error.message);
-        return;
-    }
-
-    await loadAccountData();
-
-    closeForms();
-
-    document.getElementById("sellAmount").value = "";
-    document.getElementById("btcAddress").value = "";
-
-    updateSellPreview();
-
-    alert(
-        "IGC sale recorded!\n\n" +
-        "Sold: " + igcFormat(amount) + " IGC\n" +
-        "Value: " + money(data.eur) + "\n\n" +
-        "Your IGC balance has been updated.\n" +
-        "No Bitcoin has actually been sent."
-    );
-}
-
-// =====================================
-// TRANSACTION HISTORY
-// =====================================
-
-function updateHistory() {
-
-    const history = document.getElementById("history");
-
-    if (!state.transactions.length) {
-
-        history.innerHTML =
-            '<div class="empty">No transactions yet.</div>';
-
-        return;
-    }
-
-    history.innerHTML = state.transactions.map(tx => {
-
-        const date = new Date(tx.created_at)
-            .toLocaleString("hr-HR");
-
-        const sign = tx.type === "BUY" ? "+" : "-";
-
-        return `
-            <div class="transaction">
-
-                <div>
-                    <strong>${tx.type}</strong>
-                    <small>${date}</small>
-                </div>
-
-                <div class="amount">
-                    ${sign}${igcFormat(tx.amount)} IGC
-                    <small>${money(tx.eur)}</small>
-                </div>
-
-            </div>
-        `;
-
-    }).join("");
-}
-
-// =====================================
-// LOGOUT
-// =====================================
-
-async function logout() {
-
-    const { error } = await supabaseClient.auth.signOut();
-
-    if (error) {
-        alert("Logout failed: " + error.message);
-    }
-}
-
-// =====================================
-// AUTH STATE LISTENER
-// =====================================
-
-supabaseClient.auth.onAuthStateChange(
-    function(event, session) {
-
-        currentUser = session ? session.user : null;
-
-        renderSession();
-
-        if (currentUser) {
-            setTimeout(function() {
-                loadAccountData();
-            }, 0);
-        }
-    }
-);
-
-// =====================================
-// START APPLICATION
-// =====================================
-
-async function startApplication() {
-
-    await loadPrice();
-
-    const { data, error } =
-        await supabaseClient.auth.getSession();
-
-    if (error) {
-        console.error(error);
-        return;
-    }
-
-    currentUser = data.session
-        ? data.session.user
-        : null;
-
-    renderSession();
-
-    if (currentUser) {
-        await loadAccountData();
-    }
-}
-
-startApplication();
-
+$("openWalletBtn").onclick=()=>openWallet(recoveryPhrase);
+
+$("loginBtn").onclick=()=>{
+ const phrase=$("phraseInput").value.trim().toLowerCase().replace(/\s+/g," ");
+ openWallet(phrase);
+};
+
+$("copyAddressBtn").onclick=async()=>{
+ try{
+  await navigator.clipboard.writeText(walletAddress);
+  $("balanceStatus").textContent="Adresa kopirana.";
+ }catch(e){
+  $("balanceStatus").textContent="Kopiranje nije uspjelo.";
+ }
+};
+
+$("lockBtn").onclick=()=>{
+ recoveryPhrase="";
+ walletAddress="";
+ privateSeed=null;
+ $("phraseInput").value="";
+ $("dashboard").classList.add("hidden");
+ $("auth").classList.remove("hidden");
+ $("phraseBox").classList.add("hidden");
+ $("savedCheck").checked=false;
+ showTab("create");
+ status("Wallet je zaključan.");
+};
 </script>
-
 </body>
 </html>
